@@ -27,9 +27,13 @@ RECIPE = (
 
 
 def main():
+    # Gate: the sealed scorer only accepts 1-1000 UTF-8 characters.
+    if not 1 <= len(RECIPE) <= 1000:
+        raise SystemExit(f"recipe is {len(RECIPE)} characters, outside the 1-1000 gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
+    print(f"wrote /output/entry.txt ({len(RECIPE)} characters)")
 
 
 if __name__ == "__main__":
